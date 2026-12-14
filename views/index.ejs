@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+
+<h1>일기 목록</h1>
+
+<% if (diaries.length === 0) { %>
+  <div class="empty">
+    <p>아직 작성한 일기가 없어요.</p>
+    <a href="/diaries/new" class="btn btn-primary">첫 일기 쓰러 가기</a>
+  </div>
+<% } else { %>
+  <ul class="diary-list">
+    <% diaries.forEach(function (d) { %>
+      <li class="card">
+        <a href="/diaries/<%= d._id %>" class="card-link">
+          <span class="mood"><%= d.mood %></span>
+          <div>
+            <h2><%= d.title %></h2>
+            <p class="preview"><%= d.content.length > 80 ? d.content.slice(0, 80) + '…' : d.content %></p>
+            <time><%= new Date(d.createdAt).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) %></time>
+          </div>
+        </a>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<%- include('partials/footer') %>

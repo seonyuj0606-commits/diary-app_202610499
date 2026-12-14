@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+
+<article class="diary">
+  <p class="mood-big"><%= diary.mood %></p>
+  <h1><%= diary.title %></h1>
+  <time>작성: <%= new Date(diary.createdAt).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) %></time>
+  <% if (diary.updatedAt && diary.updatedAt.getTime() !== diary.createdAt.getTime()) { %>
+    <time>수정: <%= new Date(diary.updatedAt).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) %></time>
+  <% } %>
+  <div class="content"><%= diary.content %></div>
+</article>
+
+<div class="actions">
+  <a href="/diaries" class="btn">목록</a>
+  <a href="/diaries/<%= diary._id %>/edit" class="btn">수정</a>
+  <form action="/diaries/<%= diary._id %>?_method=DELETE" method="POST"
+        onsubmit="return confirm('정말 삭제할까요?');">
+    <button type="submit" class="btn btn-danger">삭제</button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>
